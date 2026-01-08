@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balatro - Poker Roguelike</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- 상단 정보 바 -->
+        <header class="game-header">
+            <div class="round-info">
+                <div class="ante-badge">
+                    <span class="label">ANTE</span>
+                    <span class="value" id="ante">1</span>
+                </div>
+                <div class="blind-badge">
+                    <span class="label">BLIND</span>
+                    <span class="value" id="blind-name">Small Blind</span>
+                </div>
+            </div>
+            <div class="score-display">
+                <div class="score-section target">
+                    <span class="label">목표</span>
+                    <span class="value" id="target-score">300</span>
+                </div>
+                <div class="score-section current">
+                    <span class="label">현재</span>
+                    <span class="value" id="current-score">0</span>
+                </div>
+            </div>
+            <div class="money-display">
+                <span class="dollar">$</span>
+                <span id="money">4</span>
+            </div>
+        </header>
+
+        <!-- 조커 슬롯 -->
+        <section class="joker-section">
+            <div class="section-title">JOKERS</div>
+            <div class="joker-slots" id="joker-slots">
+                <div class="joker-slot empty"></div>
+                <div class="joker-slot empty"></div>
+                <div class="joker-slot empty"></div>
+                <div class="joker-slot empty"></div>
+                <div class="joker-slot empty"></div>
+            </div>
+        </section>
+
+        <!-- 플레이 영역 -->
+        <section class="play-area">
+            <div class="selected-cards" id="selected-cards">
+                <!-- 선택된 카드들이 여기 표시됨 -->
+            </div>
+            <div class="hand-result" id="hand-result">
+                <span class="hand-name"></span>
+                <span class="hand-score"></span>
+            </div>
+        </section>
+
+        <!-- 손패 -->
+        <section class="hand-section">
+            <div class="sort-controls">
+                <span class="sort-label">정렬:</span>
+                <button class="btn-sort" id="btn-sort-rank" title="랭크별 정렬">
+                    <span>A→K</span>
+                </button>
+                <button class="btn-sort" id="btn-sort-suit" title="수트별 정렬">
+                    <span>♠♥♦♣</span>
+                </button>
+            </div>
+            <div class="hand-cards" id="hand-cards">
+                <!-- 손패 카드들 -->
+            </div>
+        </section>
+
+        <!-- 액션 버튼 -->
+        <section class="action-section">
+            <div class="action-info">
+                <div class="info-box">
+                    <span class="label">핸드</span>
+                    <span class="value" id="hands-left">4</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">버리기</span>
+                    <span class="value" id="discards-left">3</span>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-play" id="btn-play" disabled>
+                    <span class="btn-text">PLAY HAND</span>
+                </button>
+                <button class="btn btn-discard" id="btn-discard" disabled>
+                    <span class="btn-text">DISCARD</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 상점 오버레이 -->
+        <div class="overlay shop-overlay" id="shop-overlay">
+            <div class="shop-container">
+                <h2 class="shop-title">🃏 SHOP 🃏</h2>
+                <div class="shop-items" id="shop-items">
+                    <!-- 상점 아이템들 -->
+                </div>
+                <div class="shop-actions">
+                    <button class="btn btn-next" id="btn-next-round">NEXT ROUND →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 오버 오버레이 -->
+        <div class="overlay gameover-overlay" id="gameover-overlay">
+            <div class="gameover-container">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="label">최종 Ante</span>
+                        <span class="value" id="final-ante">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">최종 점수</span>
+                        <span class="value" id="final-score">0</span>
+                    </div>
+                </div>
+                <button class="btn btn-restart" id="btn-restart">다시 시작</button>
+            </div>
+        </div>
+
+        <!-- 점수 팝업 -->
+        <div class="score-popup" id="score-popup">
+            <div class="popup-hand"></div>
+            <div class="popup-calculation">
+                <span class="chips">0</span>
+                <span class="multiply">×</span>
+                <span class="mult">0</span>
+                <span class="equals">=</span>
+                <span class="total">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/scoring.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>

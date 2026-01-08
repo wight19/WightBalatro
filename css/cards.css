@@ -1,0 +1,403 @@
+/* ========================================
+   BALATRO - Card Styles
+   Playing Card Designs with Animations
+======================================== */
+
+/* ========================================
+   BASE CARD
+======================================== */
+
+.card {
+    width: 85px;
+    height: 120px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px;
+    user-select: none;
+    transform-style: preserve-3d;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Card Hover Effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+}
+
+/* Selected Card */
+.card.selected {
+    transform: translateY(-12px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+    border: 2px solid var(--accent-purple);
+}
+
+.card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Card in play area (smaller) */
+.selected-cards .card {
+    width: 70px;
+    height: 100px;
+    padding: 6px;
+    cursor: default;
+}
+
+.selected-cards .card:hover {
+    transform: none;
+}
+
+/* ========================================
+   CARD SUITS
+======================================== */
+
+/* Hearts - Red */
+.card.hearts {
+    color: #dc2626;
+}
+
+.card.hearts .suit-bg {
+    background: radial-gradient(circle at 30% 30%, rgba(220, 38, 38, 0.1), transparent);
+}
+
+/* Diamonds - Blue */
+.card.diamonds {
+    color: #2563eb;
+}
+
+.card.diamonds .suit-bg {
+    background: radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.1), transparent);
+}
+
+/* Clubs - Green */
+.card.clubs {
+    color: #059669;
+}
+
+.card.clubs .suit-bg {
+    background: radial-gradient(circle at 30% 30%, rgba(5, 150, 105, 0.1), transparent);
+}
+
+/* Spades - Black */
+.card.spades {
+    color: #1f2937;
+}
+
+.card.spades .suit-bg {
+    background: radial-gradient(circle at 30% 30%, rgba(31, 41, 55, 0.1), transparent);
+}
+
+/* ========================================
+   CARD CONTENT
+======================================== */
+
+.card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.card-corner.top {
+    align-self: flex-start;
+}
+
+.card-corner.bottom {
+    align-self: flex-end;
+    transform: rotate(180deg);
+}
+
+.card-rank {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.card-suit {
+    font-size: 16px;
+}
+
+.card-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+}
+
+/* Face Cards */
+.card.face .card-center {
+    font-size: 32px;
+}
+
+/* ========================================
+   CARD ANIMATIONS
+======================================== */
+
+/* Deal Animation */
+@keyframes dealCard {
+    0% {
+        transform: translateX(300px) translateY(-200px) rotate(30deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+.card.dealing {
+    animation: dealCard 0.3s ease-out forwards;
+}
+
+/* Play Animation */
+@keyframes playCard {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-100px) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(-150px) scale(0.9);
+        opacity: 0;
+    }
+}
+
+.card.playing {
+    animation: playCard 0.5s ease forwards;
+}
+
+/* Discard Animation */
+@keyframes discardCard {
+    0% {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(100px) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+.card.discarding {
+    animation: discardCard 0.3s ease forwards;
+}
+
+/* Score Animation */
+@keyframes scoreCard {
+    0% {
+        box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(245, 158, 11, 0.8);
+        transform: scale(1.05);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+.card.scoring {
+    animation: scoreCard 0.5s ease;
+}
+
+/* Chip highlight */
+@keyframes chipHighlight {
+    0% {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    }
+
+    50% {
+        background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+    }
+
+    100% {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    }
+}
+
+.card.chip-highlight {
+    animation: chipHighlight 0.3s ease;
+}
+
+/* Mult highlight */
+@keyframes multHighlight {
+    0% {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    }
+
+    50% {
+        background: linear-gradient(145deg, #fee2e2, #fecaca);
+    }
+
+    100% {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    }
+}
+
+.card.mult-highlight {
+    animation: multHighlight 0.3s ease;
+}
+
+/* ========================================
+   CARD BACK (for deck display)
+======================================== */
+
+.card-back {
+    width: 85px;
+    height: 120px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4c1d95, #7c3aed);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-back::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.card-back::after {
+    content: '🃏';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+}
+
+/* ========================================
+   STAGGER DELAYS
+======================================== */
+
+.card:nth-child(1) {
+    --deal-delay: 0ms;
+}
+
+.card:nth-child(2) {
+    --deal-delay: 50ms;
+}
+
+.card:nth-child(3) {
+    --deal-delay: 100ms;
+}
+
+.card:nth-child(4) {
+    --deal-delay: 150ms;
+}
+
+.card:nth-child(5) {
+    --deal-delay: 200ms;
+}
+
+.card:nth-child(6) {
+    --deal-delay: 250ms;
+}
+
+.card:nth-child(7) {
+    --deal-delay: 300ms;
+}
+
+.card:nth-child(8) {
+    --deal-delay: 350ms;
+}
+
+.card.dealing {
+    animation-delay: var(--deal-delay);
+}
+
+/* ========================================
+   SPECIAL EFFECTS
+======================================== */
+
+/* Holographic effect for special cards */
+.card.holographic {
+    background: linear-gradient(135deg,
+            #fff 0%,
+            #fef3c7 25%,
+            #ddd6fe 50%,
+            #cffafe 75%,
+            #fff 100%);
+    background-size: 200% 200%;
+    animation: holoShift 3s ease infinite;
+}
+
+@keyframes holoShift {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+/* Polychrome effect */
+.card.polychrome::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(255, 0, 0, 0.1),
+            rgba(0, 255, 0, 0.1),
+            rgba(0, 0, 255, 0.1),
+            transparent);
+    background-size: 300% 300%;
+    animation: polyShift 2s ease infinite;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+@keyframes polyShift {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
